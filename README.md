@@ -12,7 +12,7 @@ wwc examples/native_modules.ww -o game.exe
 makensis installer/wwlang.nsi
 ```
 
-`wwc` parses WW and emits a native executable through the Rust compiler (`rustc` must be installed and on `PATH`). Source imports are compiled into the resulting executable, so running it does not require WW to be installed. `.wwc` project files can set `main`, `name`, and `output`; other settings are currently ignored.
+The NSIS installer adds its per-user install directory to `PATH`, so `wwc` and `wwpm` are available in new terminals. `wwc` emits a native executable through the Rust compiler (`rustc` must be installed and on `PATH`). Source imports are compiled into the resulting executable, so running it does not require WW to be installed. `.wwc` project files can set `main`, `name`, and `output`; other settings are currently ignored.
 
 ## Modules
 
