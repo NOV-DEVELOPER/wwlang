@@ -1,0 +1,61 @@
+import math;
+import geometry;
+import random;
+import physics;
+import animation;
+import file;
+import os;
+import gui;
+import audio;
+import input;
+import time;
+import network;
+import graphics;
+import window;
+
+funct run_test() {
+    print("WW module install test");
+    print("math square 7:", math.square(7));
+    print("math wrap -1 into 0..10:", math.wrap(-1, 0, 10));
+    print("math lerp 10 to 30 at 25%:", math.lerp_percent(10, 30, 25));
+    print("inside bounds:", geometry.within_bounds(20, 30, 640, 480));
+    print("rectangles overlap:", geometry.rects_overlap(0, 0, 10, 10, 5, 5, 10, 10));
+    print("circle contains point:", geometry.circle_contains(0, 0, 5, 3, 4));
+    print("seeded random sample:", random.range_value(12, 1, 6));
+    print("seeded chance:", random.chance(12, 50));
+    print("position after 500ms:", physics.integrate_position(10, 4, 500));
+    print("approach target:", physics.approach(10, 30, 7));
+    print("dragged velocity:", physics.apply_drag(100, 200, 500));
+    print("animation frame:", animation.frame_at(350, 100, 8));
+    print("ping pong frame:", animation.ping_pong_frame(450, 100, 4));
+    print("platform:", os.platform());
+    print("is windows:", os.is_windows());
+    print("env fallback:", os.env_or("WWTEST_MISSING_VALUE", "fallback"));
+    print("working directory:", os.cwd());
+    print("clock ms:", time.now_ms());
+    print("key 0 down:", input.key_down(0));
+
+    local save_path = "wwtest-save.txt";
+    print("write-if-missing:", file.write_if_missing(save_path, "initial save"));
+    print("fallback read:", file.read_or("wwtest-no-such-file.txt", "fallback text"));
+    print("write succeeded:", file.write_text(save_path, "installed source modules work"));
+    print("file exists:", file.exists(save_path));
+    print("file contents:", file.read_text(save_path));
+    print("delete succeeded:", file.remove(save_path));
+
+    print("All modules imported. GUI/audio/network/window are available too.");
+    // Optional interactive checks: uncomment one at a time.
+    // gui.message_box("WW test", "The GUI module works.");
+    // audio.beep(880, 120);
+    // window.show_message("WW test", "The window module works.");
+    // print(network.tcp_connect("127.0.0.1", 8765, 200));
+    // if (window.open("WW graphics test", 640, 480)) {
+    //     while (window.poll()) {
+    //         graphics.clear(28, 32, 40);
+    //         graphics.draw_rect(80, 80, 180, 100, 60, 160, 240);
+    //         graphics.draw_text(80, 210, "WW GDI graphics", 255, 255, 255);
+    //     }
+    // }
+}
+
+run_test();

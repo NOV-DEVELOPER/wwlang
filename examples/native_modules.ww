@@ -1,0 +1,19 @@
+import file as fs;
+import os;
+import gui;
+import audio;
+import input;
+import time;
+import network;
+import window;
+
+local path = "target/ww-native-module-test.txt";
+local wrote = fs.write_text(path, "WW module imports work");
+print("wrote:", wrote);
+print("exists:", fs.exists(path));
+print("contents:", fs.read_text(path));
+print("platform:", os.platform());
+print("cwd:", os.cwd());
+print("clock:", time.now_ms());
+print("beep:", audio.beep(880, 80));
+fs.remove(path);

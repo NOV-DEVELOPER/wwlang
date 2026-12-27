@@ -1,0 +1,13 @@
+funct cwd() { return __ww_host.os_cwd(); }
+funct env(name: string) { return __ww_host.os_env(name); }
+funct env_or(name: string, fallback: string) {
+    local value = env(name);
+    if (value == "") { return __ww_host.string_copy(fallback); }
+    return value;
+}
+
+// index is zero-based among arguments after the executable name.
+funct arg(index: int) { return __ww_host.os_arg(index); }
+funct platform() { return __ww_host.os_platform(); }
+funct is_windows() { return platform() == "windows"; }
+funct exit(code: int) { __ww_host.os_exit(code); }

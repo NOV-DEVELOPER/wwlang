@@ -1,0 +1,4 @@
+import math as m;
+
+print("square:", m.square(7));
+print("clamp:", m.clamp(99, 0, 10));

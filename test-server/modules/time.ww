@@ -1,0 +1,6 @@
+funct now_ms() { return __ww_host.time_now_ms(); }
+funct sleep(milliseconds: int) { __ww_host.time_sleep(milliseconds); }
+funct now_seconds() { return now_ms() / 1000; }
+funct sleep_seconds(seconds: int) {
+    if (seconds > 0) { sleep(seconds * 1000); }
+}

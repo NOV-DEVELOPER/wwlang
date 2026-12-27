@@ -1,0 +1,12 @@
+[package]
+name = "wwc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wwc"
+path = "src/main.rs"
+
+[dependencies]
+wwlang = { path = "../wwlang" }

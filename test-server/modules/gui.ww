@@ -1,0 +1,2 @@
+funct message_box(title: string, message: string) { return __ww_host.gui_message_box(title, message); }
+funct confirm(title: string, message: string) { return __ww_host.gui_confirm(title, message); }

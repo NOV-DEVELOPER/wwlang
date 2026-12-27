@@ -1,0 +1,52 @@
+// Integer helpers shared by gameplay and utility code.
+funct abs(value) {
+    if (value < 0) { return -value; }
+    return value;
+}
+
+funct min(a, b) {
+    if (a < b) { return a; }
+    return b;
+}
+
+funct max(a, b) {
+    if (a > b) { return a; }
+    return b;
+}
+
+funct sign(value) {
+    if (value < 0) { return -1; }
+    if (value > 0) { return 1; }
+    return 0;
+}
+
+funct square(value) {
+    return value * value;
+}
+
+funct clamp(value, low, high) {
+    local lower = min(low, high);
+    local upper = max(low, high);
+    if (value < lower) { return lower; }
+    if (value > upper) { return upper; }
+    return value;
+}
+
+// amount is an integer percentage from 0 to 100.
+funct lerp_percent(start_value, end_value, amount) {
+    local t = clamp(amount, 0, 100);
+    return start_value + (end_value - start_value) * t / 100;
+}
+
+funct wrap(value, low, high_exclusive) {
+    local width = high_exclusive - low;
+    if (width <= 0) { return low; }
+    local offset = (value - low) % width;
+    if (offset < 0) { offset += width; }
+    return low + offset;
+}
+
+funct map_range(value, in_low, in_high, out_low, out_high) {
+    if (in_low == in_high) { return out_low; }
+    return out_low + (value - in_low) * (out_high - out_low) / (in_high - in_low);
+}

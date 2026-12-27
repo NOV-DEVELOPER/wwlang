@@ -1,0 +1,15 @@
+import graphics;
+import time;
+import window;
+
+if (window.open("WW graphics demo", 640, 480)) {
+    graphics.clear(28, 32, 40);
+    graphics.draw_rect(70, 70, 200, 120, 40, 150, 240);
+    graphics.outline_rect(300, 70, 200, 120, 250, 190, 60);
+    graphics.draw_line(70, 240, 500, 340, 240, 80, 100);
+    graphics.draw_text(70, 370, "WW native GDI drawing", 255, 255, 255);
+    time.sleep(1500);
+    window.close();
+} else {
+    print("Could not open the WW graphics demo window.");
+}

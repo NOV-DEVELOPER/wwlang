@@ -1,0 +1,21 @@
+// Drawing coordinates use pixels from the top-left of the active window.
+// Colors are red, green, blue channel values from 0 through 255.
+funct clear(red: int, green: int, blue: int) {
+    return __ww_host.graphics_clear(red, green, blue);
+}
+
+funct draw_rect(x: int, y: int, width: int, height: int, red: int, green: int, blue: int) {
+    return __ww_host.graphics_rect(x, y, width, height, red, green, blue, true);
+}
+
+funct outline_rect(x: int, y: int, width: int, height: int, red: int, green: int, blue: int) {
+    return __ww_host.graphics_rect(x, y, width, height, red, green, blue, false);
+}
+
+funct draw_line(x1: int, y1: int, x2: int, y2: int, red: int, green: int, blue: int) {
+    return __ww_host.graphics_line(x1, y1, x2, y2, red, green, blue);
+}
+
+funct draw_text(x: int, y: int, value: string, red: int, green: int, blue: int) {
+    return __ww_host.graphics_text(x, y, value, red, green, blue);
+}

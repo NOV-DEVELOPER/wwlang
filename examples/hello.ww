@@ -1,0 +1,39 @@
+funct double(x) {
+    return x * 2;
+}
+
+enum State { Ready, Done };
+type Score = int;
+local state = State.Ready;
+switch (state) {
+    case State.Ready: print("ready"); break;
+    default: print("done");
+}
+
+print("double:", double(4));
+local values = [2, 4];
+values[0] += 1;
+print("array:", values[0]);
+if (4 in values and 9 notin values) {
+    print("membership works");
+}
+switch (double(2)) {
+    case 4: print("four"); break;
+    default: print("other");
+}
+
+local score = 2;
+score += 3;
+if (score >= 5) {
+    print("score:", score);
+}
+for (i in 0..3) {
+    print(i);
+}
+local n = 0;
+while (n < 2) {
+    n += 1;
+}
+repeat {
+    n -= 1;
+} until (n == 0);

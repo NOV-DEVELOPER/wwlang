@@ -1,0 +1,24 @@
+obj Player {
+    local x = 100;
+    local speed = 5;
+
+    funct move() {
+        x += speed;
+    }
+
+    funct reset() {
+        x = 100;
+    }
+
+    static funct origin() {
+        return 0;
+    }
+};
+
+local player = Player();
+player.move();
+player.move();
+print("x:", player.x);
+player.reset();
+print("reset:", player.x);
+print("origin:", Player.origin());

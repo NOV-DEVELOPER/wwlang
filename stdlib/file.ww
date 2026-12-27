@@ -1,0 +1,21 @@
+funct exists(path: string) { return __ww_host.file_exists(path); }
+funct read_text(path: string) { return __ww_host.file_read_text(path); }
+funct write_text(path: string, text: string) { return __ww_host.file_write_text(path, text); }
+funct append_text(path: string, text: string) { return __ww_host.file_append_text(path, text); }
+funct remove(path: string) { return __ww_host.file_remove(path); }
+funct copy(from: string, to: string) { return __ww_host.file_copy(from, to); }
+funct rename(from: string, to: string) { return __ww_host.file_rename(from, to); }
+funct create_dir(path: string) { return __ww_host.file_create_dir(path); }
+funct remove_dir(path: string) { return __ww_host.file_remove_dir(path); }
+
+funct ensure_dir(path: string) { return __ww_host.file_create_dir(path); }
+
+funct read_or(path: string, fallback: string) {
+    if (not exists(path)) { return __ww_host.string_copy(fallback); }
+    return read_text(path);
+}
+
+funct write_if_missing(path: string, text: string) {
+    if (exists(path)) { return false; }
+    return write_text(path, text);
+}

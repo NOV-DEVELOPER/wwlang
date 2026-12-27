@@ -1,0 +1,9 @@
+[package]
+name = "wwpm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wwpm"
+path = "src/main.rs"

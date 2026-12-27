@@ -1,0 +1,35 @@
+// Coordinates use a top-left origin; bounds are exclusive at right and bottom.
+funct abs(value) {
+    if (value < 0) { return -value; }
+    return value;
+}
+
+funct manhattan_distance(x, y) {
+    return abs(x) + abs(y);
+}
+
+funct squared_distance(x1, y1, x2, y2) {
+    local dx = x2 - x1;
+    local dy = y2 - y1;
+    return dx * dx + dy * dy;
+}
+
+funct within_bounds(x, y, width, height) {
+    return width > 0 and height > 0 and x >= 0 and y >= 0 and x < width and y < height;
+}
+
+funct point_in_rect(x, y, rect_x, rect_y, rect_width, rect_height) {
+    return rect_width > 0 and rect_height > 0
+        and x >= rect_x and y >= rect_y
+        and x < rect_x + rect_width and y < rect_y + rect_height;
+}
+
+funct rects_overlap(ax, ay, aw, ah, bx, by, bw, bh) {
+    if (aw <= 0 or ah <= 0 or bw <= 0 or bh <= 0) { return false; }
+    return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah;
+}
+
+funct circle_contains(center_x, center_y, radius, x, y) {
+    if (radius < 0) { return false; }
+    return squared_distance(center_x, center_y, x, y) <= radius * radius;
+}

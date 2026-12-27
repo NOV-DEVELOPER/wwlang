@@ -1,0 +1,33 @@
+// Deterministic Park-Miller generator. Persist the returned seed for repeatable runs.
+funct next_value(seed) {
+    local normalized = seed % 2147483647;
+    if (normalized < 0) { normalized += 2147483647; }
+    if (normalized == 0) { normalized = 1; }
+    return normalized * 48271 % 2147483647;
+}
+
+// Produces a value in the inclusive interval, swapping reversed endpoints.
+funct range_value(seed, low, high) {
+    local lower = low;
+    local upper = high;
+    if (lower > upper) {
+        local swap = lower;
+        lower = upper;
+        upper = swap;
+    }
+    local width = upper - lower + 1;
+    if (width <= 1) { return lower; }
+    return lower + next_value(seed) % width;
+}
+
+funct chance(seed, percent) {
+    local probability = percent;
+    if (probability < 0) { probability = 0; }
+    if (probability > 100) { probability = 100; }
+    return range_value(seed, 1, 100) <= probability;
+}
+
+funct index(seed, count) {
+    if (count <= 0) { return -1; }
+    return range_value(seed, 0, count - 1);
+}

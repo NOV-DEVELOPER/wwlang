@@ -1,0 +1,3 @@
+funct beep(frequency_hz: int, duration_ms: int) { return __ww_host.audio_beep(frequency_hz, duration_ms); }
+funct play_wav(path: string) { return __ww_host.audio_play_wav(path); }
+funct stop() { return __ww_host.audio_stop(); }

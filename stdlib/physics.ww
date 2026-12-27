@@ -1,0 +1,43 @@
+// Fixed-point/integer helpers: callers choose the unit scale used by positions.
+funct integrate_position(position, velocity, delta_ms) {
+    return position + velocity * delta_ms / 1000;
+}
+
+funct integrate_velocity(velocity, acceleration, delta_ms) {
+    return velocity + acceleration * delta_ms / 1000;
+}
+
+funct reflect_velocity(velocity) {
+    return -velocity;
+}
+
+funct approach(current, target, step) {
+    local distance = target - current;
+    local amount = step;
+    if (amount < 0) { amount = -amount; }
+    if (distance > amount) { return current + amount; }
+    if (distance < -amount) { return current - amount; }
+    return target;
+}
+
+// drag_per_second is in thousandths: 1000 means full stop over one second.
+funct apply_drag(velocity, drag_per_second, delta_ms) {
+    local drag = drag_per_second;
+    if (drag < 0) { drag = 0; }
+    local remaining = 1000 - drag * delta_ms / 1000;
+    if (remaining < 0) { remaining = 0; }
+    if (remaining > 1000) { remaining = 1000; }
+    return velocity * remaining / 1000;
+}
+
+funct clamp_speed(speed, maximum) {
+    if (maximum < 0) { return 0; }
+    if (speed < -maximum) { return -maximum; }
+    if (speed > maximum) { return maximum; }
+    return speed;
+}
+
+funct aabb_overlap(ax, ay, aw, ah, bx, by, bw, bh) {
+    if (aw <= 0 or ah <= 0 or bw <= 0 or bh <= 0) { return false; }
+    return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah;
+}

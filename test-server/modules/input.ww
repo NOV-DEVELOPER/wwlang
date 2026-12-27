@@ -1,0 +1,2 @@
+funct key_down(virtual_key: int) { return __ww_host.input_key_down(virtual_key); }
+funct key_up(virtual_key: int) { return not key_down(virtual_key); }

@@ -1,0 +1,5 @@
+// A tiny package used to verify wwpm installation and compiler import lookup.
+funct health_percent(current, maximum) {
+    if (maximum <= 0) { return 0; }
+    return current * 100 / maximum;
+}

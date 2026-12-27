@@ -1,0 +1,5 @@
+# Small example project for the current wwc project-file reader.
+name = "WWExample"
+main = "examples/hello.ww"
+version = "0.1.0"
+output = "target/WWExample.exe"

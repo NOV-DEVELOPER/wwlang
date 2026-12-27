@@ -1,0 +1,11 @@
+funct scoped_work() {
+    defer print("deferred at scope exit");
+    print("inside function");
+}
+
+scoped_work();
+try {
+    throw "sample failure";
+} catch (error) {
+    print("caught:", error);
+}

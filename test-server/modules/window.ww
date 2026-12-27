@@ -1,0 +1,17 @@
+// Opens a native window and pumps its events one step at a time.
+funct open(title: string, width: int, height: int) {
+    return __ww_host.window_open(title, width, height);
+}
+
+funct poll() { return __ww_host.window_poll(); }
+funct is_open() { return __ww_host.window_is_open(); }
+funct close() { return __ww_host.window_close(); }
+funct set_title(title: string) { return __ww_host.window_set_title(title); }
+
+funct show_message(title: string, message: string) {
+    return __ww_host.gui_message_box(title, message);
+}
+
+funct confirm(title: string, message: string) {
+    return __ww_host.gui_confirm(title, message);
+}

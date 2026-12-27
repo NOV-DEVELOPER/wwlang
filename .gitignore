@@ -1,0 +1,9 @@
+/target/
+/dist/
+/wwtest/*.exe
+/wwtest/*.pdb
+/wwtest/wwtest.exe
+/wwtest/wwtest.pdb
+/wwtest-save.txt
+*.exe
+*.pdb

@@ -1,0 +1,6 @@
+async funct delayed_value(value) {
+    return value + 1;
+}
+
+local answer = await delayed_value(41);
+print("async result:", answer);
